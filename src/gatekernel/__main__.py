@@ -1,6 +1,7 @@
 """Stdlib CLI for gatekernel: verify SQLite hash chains or check text against JSON rules."""
 import argparse
 import json
+import os
 import sys
 from .kernel import EnvironmentalKernel
 from .verifier import RuleVerifier, load_rules_file
@@ -20,6 +21,10 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.cmd == "verify-chain":
+        # Refuse a missing path instead of letting sqlite create an empty DB that "verifies".
+        if not os.path.isfile(args.db_path):
+            print(json.dumps({"ok": False, "problems": [f"database file not found: {args.db_path}"]}, indent=2))
+            return 1
         kernel = EnvironmentalKernel(args.db_path)
         ok, problems = kernel.verify_chain()
         print(json.dumps({"ok": ok, "problems": problems}, indent=2))
