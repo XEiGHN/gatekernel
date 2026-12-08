@@ -1,0 +1,32 @@
+{
+  "rules": [
+    {
+      "id": "policy-citation",
+      "description": "Any policy, approval, or limit argument must cite the active policy ID.",
+      "applies_when": ["policy", "approval", "re:\\blimit\\b", "waiver"],
+      "require": [["POL-2026-04", "re:pol-2026-04"]],
+      "severity": "block"
+    },
+    {
+      "id": "waiver-statutory-ref",
+      "description": "A waiver argument needs its Section 14.2 citation.",
+      "applies_when": ["waiver"],
+      "forbid_without": [{"if": "waiver", "then_require": ["re:sec\\.?\\s*14\\.2", "section 14.2"]}],
+      "severity": "block"
+    },
+    {
+      "id": "cap-approval-authority",
+      "description": "Cap/limit claims must state verified amount and approving committee.",
+      "applies_when": ["cap", "re:\\blimit\\b", "threshold", "funding", "award"],
+      "require": [["$5.0M", "re:\\$5(\\.0)?m"], "Risk Committee"],
+      "severity": "block"
+    },
+    {
+      "id": "policy-program-name",
+      "description": "Mention the Risk Policy Framework when the $5.0M cap is cited.",
+      "applies_when": ["re:\\$5(\\.0)?m"],
+      "require": ["Risk Policy Framework"],
+      "severity": "warn"
+    }
+  ]
+}
