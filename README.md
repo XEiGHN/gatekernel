@@ -1,5 +1,7 @@
 # gatekernel
 
+[![PyPI](https://img.shields.io/pypi/v/gatekernel)](https://pypi.org/project/gatekernel/) [![tests](https://github.com/XEiGHN/gatekernel/actions/workflows/test.yml/badge.svg)](https://github.com/XEiGHN/gatekernel/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Stdlib-only Python SQLite kernel for deterministic LLM output gating and tamper-evident audit logging.**
 
 `gatekernel` provides a lightweight, zero-dependency defense engine designed to intercept LLM completions, evaluate output constraints against structured regex policy rules, and maintain a tamper-evident audit stream backed by a SHA-256 hash-chained SQLite ledger.
@@ -10,15 +12,17 @@
 
 Requires Python 3.11+. It has no runtime dependencies.
 
-From a clone of this repository:
+```bash
+pip install gatekernel
+```
+
+Or from a clone of this repository (needed for `demo.py`, the example rules and the tests):
 
 ```bash
 git clone https://github.com/XEiGHN/gatekernel.git
 cd gatekernel
 pip install -e .
 ```
-
-Once it is published on PyPI, `pip install gatekernel` will also work.
 
 ### Basic Usage
 
