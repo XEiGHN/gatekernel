@@ -28,3 +28,5 @@ jobs:
         run: python demo.py
       - name: CLI smoke test
         run: gatekernel check --rules rules/example_rules.json "Pursuant to Policy POL-2026-04, Section 14.2, the waiver was approved."
+      - name: Build wheel
+        run: python -m pip wheel . --no-deps -w dist

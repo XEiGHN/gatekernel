@@ -8,19 +8,21 @@
 
 ### Installation
 
-Requires Python 3.11+.
+Requires Python 3.11+. It has no runtime dependencies.
+
+From a clone of this repository:
 
 ```bash
-pip install gatekernel
-```
-
-Or from a clone of this repository:
-
-```bash
+git clone https://github.com/XEiGHN/gatekernel.git
+cd gatekernel
 pip install -e .
 ```
 
+Once it is published on PyPI, `pip install gatekernel` will also work.
+
 ### Basic Usage
+
+Run this from the repository root, since it loads `rules/example_rules.json`:
 
 ```python
 import os
